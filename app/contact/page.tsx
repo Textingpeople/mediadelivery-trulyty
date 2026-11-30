@@ -204,10 +204,10 @@ export default function ContactPage() {
                     Email
                   </p>
                   <a
-                    href="mailto:support@verdantefinance.com"
+                    href="mailto:support@trulyty.com"
                     style={{ color: 'var(--forest)', fontWeight: 600, fontSize: '0.95rem' }}
                   >
-                    support@verdantefinance.com
+                    support@trulyty.com
                   </a>
                   <p style={{ color: 'rgba(24,37,27,0.45)', fontSize: '0.82rem', marginTop: '0.3rem' }}>
                     Response within 1–2 business days
@@ -223,7 +223,7 @@ export default function ContactPage() {
                     href="tel:+19083998307"
                     style={{ color: 'var(--forest)', fontWeight: 600, fontSize: '0.95rem' }}
                   >
-                    (908) 399-8307
+                    (307) 555-0192
                   </a>
                 </div>
 

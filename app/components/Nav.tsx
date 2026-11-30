@@ -51,7 +51,7 @@ export default function Nav() {
               letterSpacing: '-0.01em',
             }}
           >
-            Verdante Finance
+            Trulyty
           </span>
         </Link>
 

@@ -21,7 +21,7 @@ export default function ForEmployersPage() {
           <h1 className="headline-xl text-white mb-8">
             <em className="italic-accent">Why</em> employers choose
             <br />
-            Verdante Finance
+            Trulyty
           </h1>
           <p style={{ color: 'rgba(245,243,235,0.65)', fontSize: '1.1rem', lineHeight: 1.8, maxWidth: '520px', margin: '0 auto 2.5rem' }}>
             Built to help employers support their teams&apos; financial health with clear, practical guidance.
@@ -59,7 +59,7 @@ export default function ForEmployersPage() {
                   </svg>
                 ),
                 title: 'Built for every team',
-                desc: 'From 10 employees to 10,000 — Verdante Finance scales with your organization and adapts to every workforce.',
+                desc: 'From 10 employees to 10,000 — Trulyty scales with your organization and adapts to every workforce.',
               },
               {
                 icon: (
@@ -98,7 +98,7 @@ export default function ForEmployersPage() {
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
             <p className="font-mono-label mb-6" style={{ color: 'var(--olive)', fontSize: '0.65rem' }}>
-              Why Verdante Finance
+              Why Trulyty
             </p>
             <h2 className="headline-lg" style={{ color: 'var(--forest)' }}>
               Built for the way
@@ -111,11 +111,11 @@ export default function ForEmployersPage() {
             {[
               {
                 label: 'One Platform for Every Employee',
-                body: 'Support every financial journey—budgeting, investing, planning, and more—with a single, unified platform. Verdante Finance meets employees where they are, no matter their income, location, or life stage.',
+                body: 'Support every financial journey—budgeting, investing, planning, and more—with a single, unified platform. Trulyty meets employees where they are, no matter their income, location, or life stage.',
               },
               {
                 label: 'Built for Every Workforce',
-                body: 'Offer financial support that scales with your team. Verdante Finance delivers clear, practical guidance for employees at every income and life stage.',
+                body: 'Offer financial support that scales with your team. Trulyty delivers clear, practical guidance for employees at every income and life stage.',
               },
               {
                 label: 'Flexible Pricing',
@@ -293,7 +293,7 @@ export default function ForEmployersPage() {
             <em className="italic-accent">resilient workforce.</em>
           </h2>
           <p style={{ color: 'rgba(24,37,27,0.55)', fontSize: '1rem', lineHeight: 1.8, maxWidth: '420px', margin: '0 auto 2.5rem' }}>
-            Join companies delivering measurable financial wellness impact with Verdante Finance.
+            Join companies delivering measurable financial wellness impact with Trulyty.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <Link href="/talk-to-sales" className="btn-forest">

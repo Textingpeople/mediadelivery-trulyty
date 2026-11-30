@@ -163,7 +163,7 @@ function VerifyContent() {
             className="font-mono-label mt-8"
             style={{ color: 'rgba(24,37,27,0.35)', fontSize: '0.62rem' }}
           >
-            Secured by Verdante Finance
+            Secured by Trulyty
           </p>
         </div>
       </div>

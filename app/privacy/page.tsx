@@ -34,7 +34,7 @@ export default function PrivacyPage() {
             {/* Intro */}
             <div>
               <p>
-                Media Delivery Solutions LLC, a Wyoming limited liability company, d/b/a Verdante Finance ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our AI-powered financial wellness platform and website at <strong>verdantefinance.com</strong>. By using our service, you agree to the collection and use of information in accordance with this policy.
+                Media Delivery Solutions LLC, a Wyoming limited liability company, d/b/a Trulyty ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our AI-powered financial wellness platform and website at <strong>trulyty.com</strong>. By using our service, you agree to the collection and use of information in accordance with this policy.
               </p>
             </div>
 
@@ -50,7 +50,7 @@ export default function PrivacyPage() {
                 <li>Mobile phone number (if you opt in to SMS notifications)</li>
                 <li>Financial account information you choose to connect (e.g., bank accounts, investment accounts)</li>
                 <li>Financial goals, spending categories, and preferences you set within the platform</li>
-                <li>Questions and conversations you have with Verdante AI</li>
+                <li>Questions and conversations you have with Trulyty AI</li>
                 <li>SMS opt-in consent preferences</li>
                 <li>Usage data and device information (browser type, IP address, pages visited)</li>
               </ul>
@@ -62,18 +62,18 @@ export default function PrivacyPage() {
                 2. SMS Messaging
               </h2>
               <p className="mb-3">
-                Verdante Finance uses SMS messaging to deliver AI-powered financial alerts and account notifications to employees who opt in. The following terms apply to our SMS program:
+                Trulyty uses SMS messaging to deliver AI-powered financial alerts and account notifications to employees who opt in. The following terms apply to our SMS program:
               </p>
 
               <div className="space-y-4">
                 <div>
                   <p className="font-mono-label mb-2" style={{ color: 'var(--olive)', fontSize: '0.6rem' }}>Program Description</p>
                   <p>
-                    Verdante Finance sends two types of SMS messages:
+                    Trulyty sends two types of SMS messages:
                   </p>
                   <ul className="list-disc pl-6 mt-2 space-y-1">
-                    <li><strong>Transactional Account Notifications:</strong> Personalized financial insights from Verdante AI, goal milestone alerts, spending summaries, budget reminders, and account updates related to your financial wellness program.</li>
-                    <li><strong>Promotional Marketing Messages:</strong> Special offers, product updates, and exclusive content related to Verdante Finance's financial wellness services.</li>
+                    <li><strong>Transactional Account Notifications:</strong> Personalized financial insights from Trulyty AI, goal milestone alerts, spending summaries, budget reminders, and account updates related to your financial wellness program.</li>
+                    <li><strong>Promotional Marketing Messages:</strong> Special offers, product updates, and exclusive content related to Trulyty's financial wellness services.</li>
                   </ul>
                 </div>
 
@@ -81,21 +81,21 @@ export default function PrivacyPage() {
                   <p className="font-mono-label mb-2" style={{ color: 'var(--olive)', fontSize: '0.6rem' }}>Sample Messages</p>
                   <p style={{ fontWeight: 600, color: 'var(--forest)', marginBottom: '0.5rem' }}>Account Notifications</p>
                   <div className="space-y-1 mb-4">
-                    <p>1. Verdante Finance: You&apos;re signed up for account alerts from your employer&apos;s financial wellness program. Msg frequency varies. Msg & data rates may apply. Reply HELP for help, STOP to opt out.</p>
-                    <p>2. Verdante Finance: You reached a savings goal milestone! See your progress at verdantefinance.com. Reply STOP to opt out.</p>
-                    <p>3. Verdante Finance: Your weekly spending summary is ready. Review it at verdantefinance.com. Reply STOP to opt out.</p>
+                    <p>1. Trulyty: You&apos;re signed up for account alerts from your employer&apos;s financial wellness program. Msg frequency varies. Msg & data rates may apply. Reply HELP for help, STOP to opt out.</p>
+                    <p>2. Trulyty: You reached a savings goal milestone! See your progress at trulyty.com. Reply STOP to opt out.</p>
+                    <p>3. Trulyty: Your weekly spending summary is ready. Review it at trulyty.com. Reply STOP to opt out.</p>
                   </div>
                   <p style={{ fontWeight: 600, color: 'var(--forest)', marginBottom: '0.5rem' }}>Promotional</p>
                   <div className="space-y-1">
-                    <p>4. Verdante Finance: New in your financial wellness program: a debt payoff planner. Try it at verdantefinance.com. Reply STOP to opt out.</p>
-                    <p>5. Verdante Finance: This month&apos;s money tip: building a 3-month emergency fund. Read more at verdantefinance.com. Reply STOP to opt out.</p>
+                    <p>4. Trulyty: New in your financial wellness program: a debt payoff planner. Try it at trulyty.com. Reply STOP to opt out.</p>
+                    <p>5. Trulyty: This month&apos;s money tip: building a 3-month emergency fund. Read more at trulyty.com. Reply STOP to opt out.</p>
                   </div>
                 </div>
 
                 <div>
                   <p className="font-mono-label mb-2" style={{ color: 'var(--olive)', fontSize: '0.6rem' }}>Opt-In</p>
                   <p>
-                    You may opt in to receive SMS messages during the employee onboarding process by checking the applicable consent boxes. Opting in is entirely optional and is not required to use Verdante Finance's financial wellness platform. Consent is not a condition of purchasing any products or services.
+                    You may opt in to receive SMS messages during the employee onboarding process by checking the applicable consent boxes. Opting in is entirely optional and is not required to use Trulyty's financial wellness platform. Consent is not a condition of purchasing any products or services.
                   </p>
                 </div>
 
@@ -116,7 +116,7 @@ export default function PrivacyPage() {
                 <div>
                   <p className="font-mono-label mb-2" style={{ color: 'var(--olive)', fontSize: '0.6rem' }}>Help</p>
                   <p>
-                    Reply <strong>HELP</strong> to any message for assistance, or contact us at <a href="mailto:support@verdantefinance.com" style={{ color: 'var(--olive)', textDecoration: 'underline' }}>support@verdantefinance.com</a>.
+                    Reply <strong>HELP</strong> to any message for assistance, or contact us at <a href="mailto:support@trulyty.com" style={{ color: 'var(--olive)', textDecoration: 'underline' }}>support@trulyty.com</a>.
                   </p>
                 </div>
 
@@ -135,7 +135,7 @@ export default function PrivacyPage() {
                     No Mobile Data Sharing
                   </p>
                   <p>
-                    <strong>No mobile information will be shared with or sold to third parties for marketing or promotional purposes.</strong> Your mobile number is used solely to deliver the SMS messages you have opted into through Verdante Finance.
+                    <strong>No mobile information will be shared with or sold to third parties for marketing or promotional purposes.</strong> Your mobile number is used solely to deliver the SMS messages you have opted into through Trulyty.
                   </p>
                 </div>
               </div>
@@ -147,7 +147,7 @@ export default function PrivacyPage() {
                 3. How We Use Your Information
               </h2>
               <ul className="list-disc pl-6 space-y-2">
-                <li>To create and manage your Verdante Finance account</li>
+                <li>To create and manage your Trulyty account</li>
                 <li>To connect your account to your employer's financial wellness program</li>
                 <li>To provide personalized AI-powered financial guidance and insights</li>
                 <li>To send SMS messages you have opted into (financial alerts, account notifications, or promotional messages)</li>
@@ -164,7 +164,7 @@ export default function PrivacyPage() {
                 4. Employer Data Sharing
               </h2>
               <p className="mb-3">
-                Verdante Finance is designed with employee privacy at its core. Your employer will never see your individual financial data, account balances, spending details, or conversations with Verdante AI.
+                Trulyty is designed with employee privacy at its core. Your employer will never see your individual financial data, account balances, spending details, or conversations with Trulyty AI.
               </p>
               <p>
                 Employers receive only <strong>aggregate, anonymized wellness metrics</strong> — such as overall program engagement rates, average financial wellness scores across the workforce, and goal completion trends. These metrics cannot be traced back to any individual employee.
@@ -195,7 +195,7 @@ export default function PrivacyPage() {
                 <li>Disconnect financial accounts you have connected to the platform</li>
               </ul>
               <p className="mt-3">
-                To exercise any of these rights, contact us at <a href="mailto:support@verdantefinance.com" style={{ color: 'var(--olive)', textDecoration: 'underline' }}>support@verdantefinance.com</a>.
+                To exercise any of these rights, contact us at <a href="mailto:support@trulyty.com" style={{ color: 'var(--olive)', textDecoration: 'underline' }}>support@trulyty.com</a>.
               </p>
             </div>
 
@@ -208,11 +208,11 @@ export default function PrivacyPage() {
                 If you have questions about this Privacy Policy or our data practices, please contact us:
               </p>
               <div className="mt-3 space-y-1">
-                <p><strong>Media Delivery Solutions LLC</strong>, a Wyoming limited liability company, d/b/a Verdante Finance</p>
-                <p>Address: 9 Johnston Dr, Bloomsbury, NJ 08804, United States</p>
-                <p>Phone: <a href="tel:+19083998307" style={{ color: 'var(--olive)', textDecoration: 'underline' }}>(908) 399-8307</a></p>
-                <p>Email: <a href="mailto:support@verdantefinance.com" style={{ color: 'var(--olive)', textDecoration: 'underline' }}>support@verdantefinance.com</a></p>
-                <p>Website: <a href="https://verdantefinance.com" style={{ color: 'var(--olive)', textDecoration: 'underline' }}>verdantefinance.com</a></p>
+                <p><strong>Media Delivery Solutions LLC</strong>, a Wyoming limited liability company, d/b/a Trulyty</p>
+                <p>Address: 1309 Coffeen Avenue STE 1200, Sheridan, WY 82801</p>
+                <p>Phone: <a href="tel:+19083998307" style={{ color: 'var(--olive)', textDecoration: 'underline' }}>(307) 555-0192</a></p>
+                <p>Email: <a href="mailto:support@trulyty.com" style={{ color: 'var(--olive)', textDecoration: 'underline' }}>support@trulyty.com</a></p>
+                <p>Website: <a href="https://trulyty.com" style={{ color: 'var(--olive)', textDecoration: 'underline' }}>trulyty.com</a></p>
               </div>
             </div>
 
