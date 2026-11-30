@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Verdante Finance — Financial Wellness for Every Employee",
-  description: "Verdante Finance is an AI-powered financial wellness platform that helps companies support their employees' financial security, confidence, and long-term wellbeing.",
+  title: "Trulyty — Financial Wellness for Every Employee",
+  description: "Trulyty is an AI-powered financial wellness platform that helps companies support their employees' financial security, confidence, and long-term wellbeing.",
   keywords: "employee financial wellness, financial wellbeing, workplace financial benefits, AI financial advisor, employee benefits, financial security",
   openGraph: {
-    title: "Verdante Finance — Financial Wellness for Every Employee",
+    title: "Trulyty — Financial Wellness for Every Employee",
     description: "AI-powered financial wellness that meets employees where they are. Budgeting, planning, investing — one platform for every financial journey.",
-    siteName: "Verdante Finance",
+    siteName: "Trulyty",
     locale: "en_US",
     type: "website",
   },
