@@ -1,256 +1,161 @@
-'use client';
-
+import type { Metadata } from 'next';
 import Link from 'next/link';
-import Nav from '../components/Nav';
-import Footer from '../components/Footer';
+import LegalPage, {
+  LegalSection,
+  LegalList,
+  KeywordList,
+  ContactBlock,
+  DisclaimerBox,
+  legalLinkStyle,
+} from '../components/LegalPage';
+import SampleMessages from '../components/SampleMessages';
+import { siteConfig, keywordResponses, noSharingSentence, textsNeverLine, disclaimer } from '../../lib/siteConfig';
 
-const today = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+export const metadata: Metadata = {
+  title: 'Terms of Service — Trulyty',
+  description: 'The terms that govern your use of Trulyty, including optional text messaging.',
+};
 
 export default function TermsPage() {
   return (
-    <div style={{ background: 'var(--ivory)', color: 'var(--charcoal)' }}>
-      <Nav />
+    <LegalPage title="Terms of Service" updated="December 1, 2026">
+      <p>
+        These Terms of Service (&quot;Terms&quot;) govern your access to and use of the website at{' '}
+        <strong>{siteConfig.domain}</strong> and related services (collectively, the &quot;Service&quot;), operated by{' '}
+        <strong>{siteConfig.dba}</strong>. By accessing or using the Service, you agree to be bound by these Terms. If you do
+        not agree, you may not use the Service.
+      </p>
 
-      {/* ── HERO ── */}
-      <section className="pt-40 pb-20 px-6" style={{ background: 'var(--forest)' }}>
-        <div className="max-w-4xl mx-auto">
-          <p className="font-mono-label mb-6" style={{ color: 'rgba(245,243,235,0.45)', fontSize: '0.65rem' }}>
-            Legal
-          </p>
-          <h1 className="headline-xl text-white mb-4" style={{ maxWidth: '560px' }}>
-            Terms of Service
-          </h1>
-          <p style={{ color: 'rgba(245,243,235,0.5)', fontSize: '0.85rem' }}>
-            Last Updated: {today}
-          </p>
-        </div>
-      </section>
+      <LegalSection title="1. Description of Service">
+        <p>
+          Trulyty is a workplace money-habits program offered by participating employers. The Service includes:
+        </p>
+        <LegalList
+          items={[
+            'Short financial-literacy lessons',
+            'A budget planner in which you enter your own spending categories',
+            'A bill-due calendar in which you add your own bills and choose reminders',
+            'Optional email and text message reminders and notifications',
+            'Live Money Basics workshops offered through participating employers',
+          ]}
+        />
+      </LegalSection>
 
-      {/* ── CONTENT ── */}
-      <section className="py-20 px-6" style={{ background: 'var(--ivory)' }}>
-        <div className="max-w-3xl mx-auto">
-          <div className="space-y-10" style={{ fontSize: '0.92rem', lineHeight: 1.8, color: 'rgba(24,37,27,0.75)' }}>
+      <LegalSection title="2. Eligibility">
+        <p>
+          To use the Service, you must be at least 18 years of age and have a Company ID provided by your employer. The
+          Service is intended for use through an employer that has enrolled in Trulyty.
+        </p>
+      </LegalSection>
 
-            {/* Intro */}
-            <div>
-              <p>
-                These Terms of Service ("Terms") govern your access to and use of the AI-powered financial wellness platform, website at <strong>trulyty.com</strong>, and related services (collectively, the "Service") operated by Media Delivery Solutions LLC, a Wyoming limited liability company, d/b/a Trulyty. By accessing or using the Service, you agree to be bound by these Terms. If you do not agree, you may not use the Service.
-              </p>
-            </div>
+      <LegalSection title="3. Account registration">
+        <p>
+          To create an account, you provide accurate and complete information, including your name, email address and Company
+          ID, and a mobile number only if you choose to receive text messages. Trulyty does not ask you to create a password
+          during this request. You are responsible for the information you provide.
+        </p>
+        <p>
+          Please contact us at{' '}
+          <a href={`mailto:${siteConfig.email}`} style={legalLinkStyle}>{siteConfig.email}</a> if you suspect unauthorized
+          use of your account.
+        </p>
+      </LegalSection>
 
-            {/* 1. Description of Service */}
-            <div>
-              <h2 className="font-serif mb-4" style={{ fontSize: '1.3rem', fontWeight: 600, color: 'var(--forest)' }}>
-                1. Description of Service
-              </h2>
-              <p className="mb-3">
-                Trulyty provides an AI-powered financial wellness platform designed for employees participating in employer-sponsored financial wellness programs. The Service includes:
-              </p>
-              <ul className="list-disc pl-6 space-y-2">
-                <li>A personalized financial dashboard showing net worth, goals, and spending insights</li>
-                <li>Trulyty AI — an AI financial advisor that provides personalized guidance based on your financial situation</li>
-                <li>Goal planning and tracking tools for emergency funds, debt payoff, retirement, and more</li>
-                <li>SMS-based financial alerts and notifications (for users who opt in)</li>
-                <li>Employer-connected wellness program participation</li>
-              </ul>
-              <p className="mt-3">
-                The Service is intended for informational and educational purposes. Trulyty AI does not constitute licensed financial, investment, legal, or tax advice. Always consult a qualified professional for decisions specific to your financial situation.
-              </p>
-            </div>
+      <LegalSection title="4. Not advice">
+        <p>{disclaimer}</p>
+        <p>
+          Trulyty does not connect to bank, investment or loan accounts. The budget categories and bills in the Service are
+          entered by you. Consult a qualified professional for decisions specific to your situation.
+        </p>
+      </LegalSection>
 
-            {/* 2. Eligibility */}
-            <div>
-              <h2 className="font-serif mb-4" style={{ fontSize: '1.3rem', fontWeight: 600, color: 'var(--forest)' }}>
-                2. Eligibility
-              </h2>
-              <p>
-                To use the Service, you must be at least 18 years of age and an employee of an organization that has enrolled in Trulyty's employer financial wellness program. You must have a valid Employer ID provided by your HR or benefits team to create an account.
-              </p>
-            </div>
+      <LegalSection title="5. SMS terms">
+        <p>
+          Trulyty offers optional text messaging. Each message type below requires its own separate, optional opt-in, and
+          you may choose one, both or neither. See also our{' '}
+          <Link href="/sms-policy" style={legalLinkStyle}>SMS Policy</Link>.
+        </p>
+        <LegalList
+          items={[
+            'Account Notifications: budget check-ins, bill-due reminders you set, and account updates.',
+            'Promotional Marketing: new lessons and workshop announcements.',
+            'Consent is optional and is not a condition of purchase.',
+            'Message frequency varies. Message & data rates may apply.',
+            'Reply STOP at any time to opt out. Reply HELP for help.',
+            'Carriers are not liable for delayed or undelivered messages.',
+          ]}
+        />
+        <p>
+          For help, email <a href={`mailto:${siteConfig.email}`} style={legalLinkStyle}>{siteConfig.email}</a> or call{' '}
+          <a href={siteConfig.phoneHref} style={legalLinkStyle}>{siteConfig.phoneDisplay}</a>.
+        </p>
 
-            {/* 3. Account Registration */}
-            <div>
-              <h2 className="font-serif mb-4" style={{ fontSize: '1.3rem', fontWeight: 600, color: 'var(--forest)' }}>
-                3. Account Registration
-              </h2>
-              <p className="mb-3">
-                To access the Service, you must create an account by providing accurate and complete information, including your name, work email address, Employer ID, and mobile phone number (if opting into SMS). You are responsible for maintaining the confidentiality of your account credentials and for all activity that occurs under your account.
-              </p>
-              <p>
-                You agree to notify us immediately at <a href="mailto:support@trulyty.com" style={{ color: 'var(--olive)', textDecoration: 'underline' }}>support@trulyty.com</a> if you suspect unauthorized access to your account.
-              </p>
-            </div>
+        <p className="font-mono-label" style={{ color: 'var(--olive)', fontSize: '0.65rem', paddingTop: '0.5rem' }}>
+          Keyword responses
+        </p>
+        <KeywordList responses={keywordResponses} />
 
-            {/* 4. SMS Communications */}
-            <div>
-              <h2 className="font-serif mb-4" style={{ fontSize: '1.3rem', fontWeight: 600, color: 'var(--forest)' }}>
-                4. SMS Communications
-              </h2>
-              <p className="mb-3">
-                Trulyty offers optional SMS messaging to deliver AI-powered financial alerts and account notifications. By opting in to SMS communications during onboarding, you agree to the following:
-              </p>
+        <p className="font-mono-label" style={{ color: 'var(--olive)', fontSize: '0.65rem', paddingTop: '0.5rem' }}>
+          Sample messages
+        </p>
+        <SampleMessages />
 
-              <div className="space-y-4">
-                <div>
-                  <p className="font-mono-label mb-2" style={{ color: 'var(--olive)', fontSize: '0.6rem' }}>Types of Messages</p>
-                  <ul className="list-disc pl-6 space-y-1">
-                    <li><strong>Transactional Account Notifications:</strong> Personalized financial insights from Trulyty AI, goal milestone alerts, spending summaries, budget reminders, and account updates.</li>
-                    <li><strong>Promotional Marketing Messages:</strong> Special offers, product updates, and exclusive content related to Trulyty's financial wellness services.</li>
-                  </ul>
-                </div>
+        <p>{textsNeverLine}</p>
+        <p>{noSharingSentence}</p>
+      </LegalSection>
 
-                <div>
-                  <p className="font-mono-label mb-2" style={{ color: 'var(--olive)', fontSize: '0.6rem' }}>Sample Messages</p>
-                  <p style={{ fontWeight: 600, color: 'var(--forest)', marginBottom: '0.5rem' }}>Account Notifications</p>
-                  <div className="space-y-1 mb-4">
-                    <p>1. Trulyty: You&apos;re signed up for account alerts from your employer&apos;s financial wellness program. Msg frequency varies. Msg & data rates may apply. Reply HELP for help, STOP to opt out.</p>
-                    <p>2. Trulyty: You reached a savings goal milestone! See your progress at trulyty.com. Reply STOP to opt out.</p>
-                    <p>3. Trulyty: Your weekly spending summary is ready. Review it at trulyty.com. Reply STOP to opt out.</p>
-                  </div>
-                  <p style={{ fontWeight: 600, color: 'var(--forest)', marginBottom: '0.5rem' }}>Promotional</p>
-                  <div className="space-y-1">
-                    <p>4. Trulyty: New in your financial wellness program: a debt payoff planner. Try it at trulyty.com. Reply STOP to opt out.</p>
-                    <p>5. Trulyty: This month&apos;s money tip: building a 3-month emergency fund. Read more at trulyty.com. Reply STOP to opt out.</p>
-                  </div>
-                </div>
+      <LegalSection title="6. Privacy">
+        <p>
+          Your use of the Service is also governed by our{' '}
+          <Link href="/privacy" style={legalLinkStyle}>Privacy Policy</Link>, which is incorporated into these Terms by
+          reference. Employers receive aggregate participation information only and never see your individual budgets,
+          bills or messages.
+        </p>
+      </LegalSection>
 
-                <div>
-                  <p className="font-mono-label mb-2" style={{ color: 'var(--olive)', fontSize: '0.6rem' }}>Consent</p>
-                  <p>
-                    Opting in to SMS is entirely voluntary and is not required to use the Service. Consent is not a condition of purchasing any products or services. You may opt in to one or both message types independently.
-                  </p>
-                </div>
+      <LegalSection title="7. Acceptable use">
+        <p>You agree not to:</p>
+        <LegalList
+          items={[
+            'Use the Service for any unlawful purpose',
+            'Attempt to gain unauthorized access to any part of the Service',
+            'Provide false or misleading information during registration',
+            "Use another person's Company ID or account",
+            'Interfere with or disrupt the integrity or performance of the Service',
+          ]}
+        />
+      </LegalSection>
 
-                <div>
-                  <p className="font-mono-label mb-2" style={{ color: 'var(--olive)', fontSize: '0.6rem' }}>Opt-Out</p>
-                  <p>
-                    You may opt out of SMS messages at any time by replying <strong>STOP</strong> to any message. You will receive a one-time confirmation and no further messages will be sent. To re-enroll, reply <strong>START</strong>.
-                  </p>
-                </div>
+      <LegalSection title="8. Termination">
+        <p>
+          We may suspend or terminate your access at any time for violation of these Terms or at the request of your
+          employer. You may also ask us to delete your account at any time by contacting{' '}
+          <a href={`mailto:${siteConfig.email}`} style={legalLinkStyle}>{siteConfig.email}</a>.
+        </p>
+      </LegalSection>
 
-                <div>
-                  <p className="font-mono-label mb-2" style={{ color: 'var(--olive)', fontSize: '0.6rem' }}>Help</p>
-                  <p>
-                    Reply <strong>HELP</strong> to any message for assistance, or contact us at <a href="mailto:support@trulyty.com" style={{ color: 'var(--olive)', textDecoration: 'underline' }}>support@trulyty.com</a>.
-                  </p>
-                </div>
+      <LegalSection title="9. Limitation of liability">
+        <p>
+          To the fullest extent permitted by law, Trulyty shall not be liable for any indirect, incidental, special,
+          consequential or punitive damages arising from your use of or inability to use the Service, including any
+          decisions you make based on information provided through the Service.
+        </p>
+      </LegalSection>
 
-                <div>
-                  <p className="font-mono-label mb-2" style={{ color: 'var(--olive)', fontSize: '0.6rem' }}>Rates & Frequency</p>
-                  <p>
-                    Standard message and data rates may apply. Message frequency varies based on your financial activity and account settings.
-                  </p>
-                </div>
+      <LegalSection title="10. Changes to these Terms">
+        <p>
+          We may update these Terms from time to time. We will update the &quot;Last updated&quot; date at the top of this
+          page when we do. Continued use of the Service after changes constitutes acceptance of the updated Terms.
+        </p>
+      </LegalSection>
 
-                <div
-                  className="rounded-xl p-4"
-                  style={{ background: 'rgba(72,82,56,0.06)', border: '1px solid rgba(72,82,56,0.15)' }}
-                >
-                  <p style={{ fontWeight: 600, color: 'var(--forest)', marginBottom: '0.5rem' }}>
-                    No Mobile Data Sharing
-                  </p>
-                  <p>
-                    No mobile information will be shared with or sold to third parties for marketing or promotional purposes. Your mobile number is used solely to deliver the SMS messages you have opted into.
-                  </p>
-                </div>
-              </div>
-            </div>
+      <LegalSection title="11. Contact us">
+        <p>For questions about these Terms, please contact us:</p>
+        <ContactBlock />
+      </LegalSection>
 
-            {/* 5. Financial Information Disclaimer */}
-            <div>
-              <h2 className="font-serif mb-4" style={{ fontSize: '1.3rem', fontWeight: 600, color: 'var(--forest)' }}>
-                5. Financial Information Disclaimer
-              </h2>
-              <p className="mb-3">
-                Trulyty AI provides personalized financial insights and guidance based on the information you provide. This guidance is for informational and educational purposes only and does not constitute:
-              </p>
-              <ul className="list-disc pl-6 space-y-2">
-                <li>Licensed financial planning or investment advice</li>
-                <li>Legal or tax advice</li>
-                <li>A guarantee of financial outcomes</li>
-              </ul>
-              <p className="mt-3">
-                You should consult a licensed financial advisor, attorney, or tax professional before making significant financial decisions. Trulyty is not responsible for any financial decisions you make based on information provided through the Service.
-              </p>
-            </div>
-
-            {/* 6. Privacy */}
-            <div>
-              <h2 className="font-serif mb-4" style={{ fontSize: '1.3rem', fontWeight: 600, color: 'var(--forest)' }}>
-                6. Privacy
-              </h2>
-              <p>
-                Your use of the Service is also governed by our <Link href="/privacy" style={{ color: 'var(--olive)', textDecoration: 'underline' }}>Privacy Policy</Link>, which is incorporated into these Terms by reference. Your employer will never have access to your individual financial data — only aggregate, anonymized wellness metrics.
-              </p>
-            </div>
-
-            {/* 7. Acceptable Use */}
-            <div>
-              <h2 className="font-serif mb-4" style={{ fontSize: '1.3rem', fontWeight: 600, color: 'var(--forest)' }}>
-                7. Acceptable Use
-              </h2>
-              <p className="mb-3">You agree not to:</p>
-              <ul className="list-disc pl-6 space-y-2">
-                <li>Use the Service for any unlawful purpose</li>
-                <li>Attempt to gain unauthorized access to any part of the Service</li>
-                <li>Provide false or misleading information during registration</li>
-                <li>Use another person's Employer ID or account credentials</li>
-                <li>Interfere with or disrupt the integrity or performance of the Service</li>
-              </ul>
-            </div>
-
-            {/* 8. Termination */}
-            <div>
-              <h2 className="font-serif mb-4" style={{ fontSize: '1.3rem', fontWeight: 600, color: 'var(--forest)' }}>
-                8. Termination
-              </h2>
-              <p>
-                We reserve the right to suspend or terminate your account at any time for violation of these Terms or at the request of your employer. You may also delete your account at any time by contacting us at <a href="mailto:support@trulyty.com" style={{ color: 'var(--olive)', textDecoration: 'underline' }}>support@trulyty.com</a>.
-              </p>
-            </div>
-
-            {/* 9. Limitation of Liability */}
-            <div>
-              <h2 className="font-serif mb-4" style={{ fontSize: '1.3rem', fontWeight: 600, color: 'var(--forest)' }}>
-                9. Limitation of Liability
-              </h2>
-              <p>
-                To the fullest extent permitted by law, Trulyty shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising from your use of or inability to use the Service, including any financial decisions made based on information provided by Trulyty AI.
-              </p>
-            </div>
-
-            {/* 10. Changes to Terms */}
-            <div>
-              <h2 className="font-serif mb-4" style={{ fontSize: '1.3rem', fontWeight: 600, color: 'var(--forest)' }}>
-                10. Changes to These Terms
-              </h2>
-              <p>
-                We may update these Terms from time to time. We will notify you of material changes by updating the "Last Updated" date at the top of this page. Continued use of the Service after changes constitutes acceptance of the updated Terms.
-              </p>
-            </div>
-
-            {/* 11. Contact */}
-            <div>
-              <h2 className="font-serif mb-4" style={{ fontSize: '1.3rem', fontWeight: 600, color: 'var(--forest)' }}>
-                11. Contact Us
-              </h2>
-              <p>
-                For questions about these Terms, please contact us:
-              </p>
-              <div className="mt-3 space-y-1">
-                <p><strong>Media Delivery Solutions LLC</strong>, a Wyoming limited liability company, d/b/a Trulyty</p>
-                <p>Address: 1309 Coffeen Avenue STE 1200, Sheridan, WY 82801</p>
-                <p>Phone: <a href="tel:+19083998307" style={{ color: 'var(--olive)', textDecoration: 'underline' }}>(307) 555-0192</a></p>
-                <p>Email: <a href="mailto:support@trulyty.com" style={{ color: 'var(--olive)', textDecoration: 'underline' }}>support@trulyty.com</a></p>
-                <p>Website: <a href="https://trulyty.com" style={{ color: 'var(--olive)', textDecoration: 'underline' }}>trulyty.com</a></p>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </section>
-
-      <Footer />
-    </div>
+      <DisclaimerBox />
+    </LegalPage>
   );
 }
+

@@ -39,7 +39,7 @@ export default function Nav() {
             }}
           >
             <span style={{ fontFamily: 'Inter, sans-serif', fontWeight: 800, fontSize: '0.9rem', color: 'white', lineHeight: 1 }}>
-              V
+              T
             </span>
           </div>
           <span
@@ -60,6 +60,7 @@ export default function Nav() {
           {[
             { label: 'Product', href: '/product' },
             { label: 'For Employers', href: '/for-employers' },
+            { label: 'About', href: '/about' },
             { label: 'Contact', href: '/contact' },
           ].map(item => (
             <Link
@@ -157,6 +158,7 @@ export default function Nav() {
           {[
             { label: 'Product', href: '/product' },
             { label: 'For Employers', href: '/for-employers' },
+            { label: 'About', href: '/about' },
             { label: 'Contact', href: '/contact' },
           ].map(item => (
             <Link

@@ -1,16 +1,52 @@
 'use client';
 
 import { useState } from 'react';
+import type { CSSProperties } from 'react';
 import Link from 'next/link';
 import Nav from '../components/Nav';
 import Footer from '../components/Footer';
 
+const inputStyle: CSSProperties = {
+  background: 'rgba(26,35,64,0.04)',
+  border: '1px solid rgba(26,35,64,0.12)',
+  color: 'var(--charcoal)',
+  outline: 'none',
+  fontFamily: 'Inter, sans-serif',
+};
+
+const labelStyle: CSSProperties = { color: 'var(--olive)', fontSize: '0.6rem' };
+
+const points = [
+  { title: 'A quick walkthrough', desc: 'See the lessons, budget planner and bill calendar in action.' },
+  { title: 'Simple pricing', desc: 'Pricing scales with the size of your team. Talk to us for a quote.' },
+  { title: 'Onboarding support', desc: 'We help you share a Company ID and introduce the program to your team.' },
+];
+
+function Field({
+  id,
+  label,
+  children,
+}: {
+  id: string;
+  label: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div>
+      <label htmlFor={id} className="font-mono-label block mb-2" style={labelStyle}>
+        {label}
+      </label>
+      {children}
+    </div>
+  );
+}
+
 export default function TalkToSalesPage() {
-  const [formData, setFormData] = useState({ name: '', email: '', company: '', teamSize: '', phone: '', message: '' });
+  const [formData, setFormData] = useState({ name: '', email: '', company: '', companySize: '', phone: '', message: '' });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success'>('idle');
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
     setTimeout(() => {
@@ -29,45 +65,34 @@ export default function TalkToSalesPage() {
 
       <div className="min-h-screen grid md:grid-cols-2">
 
-        {/* ── LEFT: Forest panel ── */}
+        {/* ── LEFT: Navy panel ── */}
         <div
           className="relative hidden md:flex flex-col justify-between p-12 pt-32"
           style={{ background: 'linear-gradient(135deg, #0D1526 0%, #1A2340 50%, #1E2D52 100%)' }}
         >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            
-            alt=""
-            className="absolute inset-0 w-full h-full object-cover"
-            
-          />
           <div className="absolute inset-0" style={{ background: 'linear-gradient(135deg, rgba(61,90,138,0.15) 1px, transparent 1px), linear-gradient(90deg, rgba(61,90,138,0.15) 1px, transparent 1px)', backgroundSize: '60px 60px' }} />
 
           <div className="relative z-10">
-            <p className="font-mono-label mb-8" style={{ color: 'rgba(245,243,235,0.45)', fontSize: '0.65rem' }}>
+            <p className="font-mono-label mb-8" style={{ color: 'rgba(240,244,255,0.5)', fontSize: '0.65rem' }}>
               Talk to Sales
             </p>
             <h2 className="headline-lg text-white mb-6" style={{ maxWidth: '380px' }}>
-              Let&apos;s build something
+              Bring Trulyty
               <br />
-              <em className="italic-accent">for your team.</em>
+              <em className="italic-accent">to your team.</em>
             </h2>
-            <p style={{ color: 'rgba(245,243,235,0.6)', fontSize: '0.95rem', lineHeight: 1.8, maxWidth: '320px' }}>
-              Our team will walk you through how Trulyty works, answer your questions, and help you find the right plan for your organization.
+            <p style={{ color: 'rgba(240,244,255,0.7)', fontSize: '0.95rem', lineHeight: 1.8, maxWidth: '320px' }}>
+              Tell us about your company and we&apos;ll set up a quick walkthrough.
             </p>
           </div>
 
           <div className="relative z-10 space-y-6">
-            {[
-              { title: 'Personalized demo', desc: 'See Trulyty in action with a walkthrough tailored to your team.' },
-              { title: 'Flexible pricing', desc: 'Plans that scale with your organization — from 10 to 10,000 employees.' },
-              { title: 'Dedicated onboarding', desc: 'Our success team handles setup, rollout, and ongoing engagement.' },
-            ].map((item, i) => (
+            {points.map((item, i) => (
               <div key={i} className="flex items-start gap-3">
-                <div className="w-1.5 h-1.5 rounded-full mt-2 flex-shrink-0" style={{ background: 'rgba(245,243,235,0.4)' }} />
+                <div className="w-1.5 h-1.5 rounded-full mt-2 flex-shrink-0" style={{ background: 'rgba(240,244,255,0.5)' }} />
                 <div>
                   <p style={{ color: 'var(--ivory)', fontWeight: 600, fontSize: '0.88rem', marginBottom: '0.2rem' }}>{item.title}</p>
-                  <p style={{ color: 'rgba(245,243,235,0.5)', fontSize: '0.8rem', lineHeight: 1.6 }}>{item.desc}</p>
+                  <p style={{ color: 'rgba(240,244,255,0.6)', fontSize: '0.8rem', lineHeight: 1.6 }}>{item.desc}</p>
                 </div>
               </div>
             ))}
@@ -82,20 +107,20 @@ export default function TalkToSalesPage() {
               <div className="text-center py-12">
                 <div
                   className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6"
-                  style={{ background: 'rgba(72,82,56,0.12)' }}
+                  style={{ background: 'rgba(61,90,138,0.12)' }}
                 >
                   <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--olive)" strokeWidth="2">
                     <path d="M5 13l4 4L19 7" />
                   </svg>
                 </div>
                 <h2 className="headline-md mb-4" style={{ color: 'var(--forest)' }}>
-                  We&apos;ll be in touch.
+                  Request received
                 </h2>
-                <p style={{ color: 'rgba(24,37,27,0.55)', fontSize: '0.95rem', lineHeight: 1.7, marginBottom: '2rem' }}>
-                  Thank you for reaching out. A member of our sales team will contact you within one business day.
+                <p style={{ color: 'rgba(26,35,64,0.7)', fontSize: '0.95rem', lineHeight: 1.7, marginBottom: '2rem' }}>
+                  Thanks — we&apos;ll be in touch within one business day.
                 </p>
                 <Link href="/" className="btn-forest">
-                  Back to Home
+                  Back to home
                 </Link>
               </div>
             ) : (
@@ -104,175 +129,59 @@ export default function TalkToSalesPage() {
                   Talk to Sales
                 </p>
                 <h1 className="headline-md mb-3" style={{ color: 'var(--forest)', fontSize: '2rem' }}>
-                  Ready to bring financial
+                  Bring Trulyty
                   <br />
-                  <em className="italic-accent">wellness to your team?</em>
+                  <em className="italic-accent">to your team.</em>
                 </h1>
-                <p style={{ color: 'rgba(24,37,27,0.55)', fontSize: '0.9rem', lineHeight: 1.7, marginBottom: '2.5rem' }}>
-                  Tell us about your organization and we&apos;ll reach out to schedule a personalized demo.
+                <p style={{ color: 'rgba(26,35,64,0.7)', fontSize: '0.9rem', lineHeight: 1.7, marginBottom: '2.5rem' }}>
+                  Tell us about your company and we&apos;ll set up a quick walkthrough.
                 </p>
 
                 <form onSubmit={handleSubmit} className="space-y-4">
-                  {/* Name */}
-                  <div>
-                    <label className="font-mono-label block mb-2" style={{ color: 'var(--olive)', fontSize: '0.6rem' }}>
-                      Full Name *
-                    </label>
-                    <input
-                      type="text"
-                      name="name"
-                      required
-                      value={formData.name}
-                      onChange={handleChange}
-                      placeholder="Jane Smith"
-                      className="w-full px-4 py-3 rounded-xl text-sm"
-                      style={{
-                        background: 'rgba(24,37,27,0.04)',
-                        border: '1px solid rgba(24,37,27,0.12)',
-                        color: 'var(--charcoal)',
-                        outline: 'none',
-                        fontFamily: 'Inter, sans-serif',
-                      }}
-                    />
-                  </div>
+                  <Field id="name" label="Full Name *">
+                    <input id="name" type="text" name="name" required value={formData.name} onChange={handleChange}
+                      placeholder="Jane Smith" className="w-full px-4 py-3 rounded-xl text-sm" style={inputStyle} />
+                  </Field>
 
-                  {/* Work Email */}
-                  <div>
-                    <label className="font-mono-label block mb-2" style={{ color: 'var(--olive)', fontSize: '0.6rem' }}>
-                      Work Email *
-                    </label>
-                    <input
-                      type="email"
-                      name="email"
-                      required
-                      value={formData.email}
-                      onChange={handleChange}
-                      placeholder="jane@company.com"
-                      className="w-full px-4 py-3 rounded-xl text-sm"
-                      style={{
-                        background: 'rgba(24,37,27,0.04)',
-                        border: '1px solid rgba(24,37,27,0.12)',
-                        color: 'var(--charcoal)',
-                        outline: 'none',
-                        fontFamily: 'Inter, sans-serif',
-                      }}
-                    />
-                  </div>
+                  <Field id="email" label="Work Email *">
+                    <input id="email" type="email" name="email" required value={formData.email} onChange={handleChange}
+                      placeholder="jane@company.com" className="w-full px-4 py-3 rounded-xl text-sm" style={inputStyle} />
+                  </Field>
 
-                  {/* Company */}
-                  <div>
-                    <label className="font-mono-label block mb-2" style={{ color: 'var(--olive)', fontSize: '0.6rem' }}>
-                      Company Name *
-                    </label>
-                    <input
-                      type="text"
-                      name="company"
-                      required
-                      value={formData.company}
-                      onChange={handleChange}
-                      placeholder="Acme Corp"
-                      className="w-full px-4 py-3 rounded-xl text-sm"
-                      style={{
-                        background: 'rgba(24,37,27,0.04)',
-                        border: '1px solid rgba(24,37,27,0.12)',
-                        color: 'var(--charcoal)',
-                        outline: 'none',
-                        fontFamily: 'Inter, sans-serif',
-                      }}
-                    />
-                  </div>
+                  <Field id="company" label="Company *">
+                    <input id="company" type="text" name="company" required value={formData.company} onChange={handleChange}
+                      placeholder="Acme Corp" className="w-full px-4 py-3 rounded-xl text-sm" style={inputStyle} />
+                  </Field>
 
-                  {/* Team Size */}
-                  <div>
-                    <label className="font-mono-label block mb-2" style={{ color: 'var(--olive)', fontSize: '0.6rem' }}>
-                      Team Size *
-                    </label>
+                  <Field id="companySize" label="Company Size *">
                     <select
-                      name="teamSize"
+                      id="companySize"
+                      name="companySize"
                       required
-                      value={formData.teamSize}
+                      value={formData.companySize}
                       onChange={handleChange}
                       className="w-full px-4 py-3 rounded-xl text-sm"
-                      style={{
-                        background: 'rgba(24,37,27,0.04)',
-                        border: '1px solid rgba(24,37,27,0.12)',
-                        color: formData.teamSize ? 'var(--charcoal)' : 'rgba(24,37,27,0.35)',
-                        outline: 'none',
-                        fontFamily: 'Inter, sans-serif',
-                      }}
+                      style={{ ...inputStyle, color: formData.companySize ? 'var(--charcoal)' : 'rgba(26,35,64,0.55)' }}
                     >
-                      <option value="" disabled>Select team size</option>
+                      <option value="" disabled>Select company size</option>
                       <option value="1-50">1–50 employees</option>
                       <option value="51-200">51–200 employees</option>
                       <option value="201-500">201–500 employees</option>
                       <option value="501-1000">501–1,000 employees</option>
-                      <option value="1001+">1,000+ employees</option>
+                      <option value="1001+">More than 1,000 employees</option>
                     </select>
-                  </div>
+                  </Field>
 
-                  {/* Phone */}
-                  <div>
-                    <label className="font-mono-label block mb-2" style={{ color: 'var(--olive)', fontSize: '0.6rem' }}>
-                      Phone Number *
-                    </label>
-                    <input
-                      type="tel"
-                      name="phone"
-                      required
-                      value={formData.phone}
-                      onChange={handleChange}
-                      placeholder="(555) 555-5555"
-                      className="w-full px-4 py-3 rounded-xl text-sm"
-                      style={{
-                        background: 'rgba(24,37,27,0.04)',
-                        border: '1px solid rgba(24,37,27,0.12)',
-                        color: 'var(--charcoal)',
-                        outline: 'none',
-                        fontFamily: 'Inter, sans-serif',
-                      }}
-                    />
-                  </div>
+                  <Field id="phone" label="Phone (optional)">
+                    <input id="phone" type="tel" name="phone" value={formData.phone} onChange={handleChange}
+                      placeholder="(000) 000-0000" className="w-full px-4 py-3 rounded-xl text-sm" style={inputStyle} />
+                  </Field>
 
-                  {/* Message */}
-                  <div>
-                    <label className="font-mono-label block mb-2" style={{ color: 'var(--olive)', fontSize: '0.6rem' }}>
-                      Anything else we should know?
-                    </label>
-                    <textarea
-                      name="message"
-                      rows={3}
-                      value={formData.message}
-                      onChange={handleChange}
-                      placeholder="Tell us about your goals or any specific questions..."
-                      className="w-full px-4 py-3 rounded-xl text-sm resize-none"
-                      style={{
-                        background: 'rgba(24,37,27,0.04)',
-                        border: '1px solid rgba(24,37,27,0.12)',
-                        color: 'var(--charcoal)',
-                        outline: 'none',
-                        fontFamily: 'Inter, sans-serif',
-                      }}
-                    />
-                  </div>
+                  <Field id="message" label="Message">
+                    <textarea id="message" name="message" rows={3} value={formData.message} onChange={handleChange}
+                      placeholder="Anything else we should know?" className="w-full px-4 py-3 rounded-xl text-sm resize-none" style={inputStyle} />
+                  </Field>
 
-                  {/* Terms */}
-                  <div className="flex items-start gap-3 pt-1">
-                    <input
-                      type="checkbox"
-                      id="termsAgreement"
-                      required
-                      className="mt-1 w-4 h-4 rounded flex-shrink-0"
-                      style={{ accentColor: 'var(--olive)' }}
-                    />
-                    <label htmlFor="termsAgreement" style={{ fontSize: '0.75rem', color: 'rgba(24,37,27,0.5)', lineHeight: 1.6 }}>
-                      I have read and agree to the{' '}
-                      <Link href="/privacy" style={{ color: 'var(--olive)', textDecoration: 'underline' }}>Privacy Policy</Link>
-                      {' '}and{' '}
-                      <Link href="/terms" style={{ color: 'var(--olive)', textDecoration: 'underline' }}>Terms of Service</Link>. *
-                    </label>
-                  </div>
-
-                  {/* Submit */}
                   <button
                     type="submit"
                     disabled={isSubmitting}
@@ -297,3 +206,4 @@ export default function TalkToSalesPage() {
     </div>
   );
 }
+

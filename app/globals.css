@@ -76,7 +76,7 @@ body {
 
 /* ─── Navigation ─────────────────────────────────────────────────────────────── */
 .nav-floating {
-  background: rgba(72, 82, 56, 0.72);
+  background: rgba(61, 90, 138, 0.72);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border: 1px solid rgba(255, 255, 255, 0.12);
@@ -87,17 +87,17 @@ body {
 .hero-overlay {
   background: linear-gradient(
     to bottom,
-    rgba(24, 37, 27, 0.45) 0%,
-    rgba(24, 37, 27, 0.55) 40%,
-    rgba(24, 37, 27, 0.82) 80%,
-    rgba(24, 37, 27, 0.95) 100%
+    rgba(26, 35, 64, 0.45) 0%,
+    rgba(26, 35, 64, 0.55) 40%,
+    rgba(26, 35, 64, 0.82) 80%,
+    rgba(26, 35, 64, 0.95) 100%
   );
 }
 
 /* ─── Cards ──────────────────────────────────────────────────────────────────── */
 .card-ivory {
   background: rgba(255, 255, 255, 0.6);
-  border: 1px solid rgba(24, 37, 27, 0.1);
+  border: 1px solid rgba(26, 35, 64, 0.1);
   border-radius: 16px;
   backdrop-filter: blur(8px);
 }
@@ -109,21 +109,21 @@ body {
 }
 
 .card-feature {
-  background: rgba(24, 37, 27, 0.06);
-  border: 1px solid rgba(24, 37, 27, 0.1);
+  background: rgba(26, 35, 64, 0.06);
+  border: 1px solid rgba(26, 35, 64, 0.1);
   border-radius: 16px;
   transition: background 0.3s ease, border-color 0.3s ease;
 }
 
 .card-feature:hover {
-  background: rgba(24, 37, 27, 0.1);
-  border-color: rgba(24, 37, 27, 0.2);
+  background: rgba(26, 35, 64, 0.1);
+  border-color: rgba(26, 35, 64, 0.2);
 }
 
 /* ─── Buttons ────────────────────────────────────────────────────────────────── */
 .btn-primary {
-  background: var(--white);
-  color: var(--forest);
+  background: var(--olive);
+  color: var(--white);
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.7rem;
   letter-spacing: 0.1em;
@@ -192,10 +192,10 @@ body {
 
 /* ─── App UI Mockup ──────────────────────────────────────────────────────────── */
 .app-card {
-  background: rgba(245, 243, 235, 0.95);
-  border: 1px solid rgba(24, 37, 27, 0.12);
+  background: rgba(240, 244, 255, 0.95);
+  border: 1px solid rgba(26, 35, 64, 0.12);
   border-radius: 20px;
-  box-shadow: 0 8px 40px rgba(24, 37, 27, 0.12), 0 2px 8px rgba(24, 37, 27, 0.06);
+  box-shadow: 0 8px 40px rgba(26, 35, 64, 0.12), 0 2px 8px rgba(26, 35, 64, 0.06);
 }
 
 .app-card-dark {
@@ -221,7 +221,7 @@ body {
 /* ─── Dividers ───────────────────────────────────────────────────────────────── */
 .divider {
   border: none;
-  border-top: 1px solid rgba(24, 37, 27, 0.12);
+  border-top: 1px solid rgba(26, 35, 64, 0.12);
 }
 
 /* ─── Animations ─────────────────────────────────────────────────────────────── */

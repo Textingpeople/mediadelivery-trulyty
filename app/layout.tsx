@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Trulyty — Financial Wellness for Every Employee",
-  description: "Trulyty is an AI-powered financial wellness platform that helps companies support their employees' financial security, confidence, and long-term wellbeing.",
-  keywords: "employee financial wellness, financial wellbeing, workplace financial benefits, AI financial advisor, employee benefits, financial security",
+  title: "Trulyty — Money Clarity for Every Employee",
+  description: "Trulyty is a workplace money-habits program: short financial-literacy lessons, a simple budget planner and bill-due reminders employees set themselves.",
+  keywords: "financial literacy, money habits, budget planner, bill reminders, employee benefit, workplace financial education",
   openGraph: {
-    title: "Trulyty — Financial Wellness for Every Employee",
-    description: "AI-powered financial wellness that meets employees where they are. Budgeting, planning, investing — one platform for every financial journey.",
+    title: "Trulyty — Money Clarity for Every Employee",
+    description: "Trulyty is a workplace money-habits program: short financial-literacy lessons, a simple budget planner and bill-due reminders employees set themselves.",
     siteName: "Trulyty",
     locale: "en_US",
     type: "website",

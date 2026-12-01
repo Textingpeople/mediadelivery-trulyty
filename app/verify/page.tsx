@@ -78,7 +78,7 @@ function VerifyContent() {
 
   return (
     <div
-      className="min-h-screen flex items-center justify-center px-6"
+      className="min-h-screen flex flex-col items-center justify-center px-6"
       style={{ background: 'var(--ivory)' }}
     >
       <div
@@ -125,14 +125,15 @@ function VerifyContent() {
             <>
               <input
                 type="tel"
+                aria-label="Mobile number"
                 value={phoneValue}
                 onChange={e => setPhoneValue(e.target.value)}
                 onFocus={() => setIsFocused(true)}
                 onBlur={() => setIsFocused(false)}
                 className="w-full px-4 py-3 rounded-xl text-sm mb-4"
                 style={{
-                  background: 'rgba(24,37,27,0.04)',
-                  border: `1px solid ${isFocused ? 'var(--olive)' : 'rgba(24,37,27,0.12)'}`,
+                  background: 'rgba(26,35,64,0.04)',
+                  border: `1px solid ${isFocused ? 'var(--olive)' : 'rgba(26,35,64,0.12)'}`,
                   color: 'var(--charcoal)',
                   outline: 'none',
                   fontFamily: 'Inter, sans-serif',
@@ -154,19 +155,25 @@ function VerifyContent() {
                 onMouseEnter={e => (e.currentTarget.style.background = 'var(--olive)')}
                 onMouseLeave={e => (e.currentTarget.style.background = 'var(--forest)')}
               >
-                Verify Number
+                Verify
               </button>
             </>
           )}
-
-          <p
-            className="font-mono-label mt-8"
-            style={{ color: 'rgba(24,37,27,0.35)', fontSize: '0.62rem' }}
-          >
-            Secured by Trulyty
-          </p>
         </div>
       </div>
+
+      <p
+        style={{
+          marginTop: '1.5rem',
+          fontFamily: 'Playfair Display, Georgia, serif',
+          fontWeight: 600,
+          fontSize: '1rem',
+          color: 'rgba(26,35,64,0.6)',
+          letterSpacing: '-0.01em',
+        }}
+      >
+        Trulyty
+      </p>
     </div>
   );
 }

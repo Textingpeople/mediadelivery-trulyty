@@ -4,148 +4,10 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Nav from './components/Nav';
 import Footer from './components/Footer';
-
-// ─── App UI: Dashboard Mockup ──────────────────────────────────────────────────
-function DashboardMockup() {
-  return (
-    <div className="app-card p-6 w-full max-w-sm mx-auto" style={{ fontFamily: 'Inter, sans-serif' }}>
-      {/* Header */}
-      <div className="flex items-center justify-between mb-5">
-        <div>
-          <p className="font-mono-label" style={{ color: 'var(--olive)', fontSize: '0.6rem' }}>Good morning</p>
-          <p style={{ fontWeight: 600, color: 'var(--forest)', fontSize: '1rem' }}>Jordan, here&apos;s your overview</p>
-        </div>
-        <div
-          className="w-9 h-9 rounded-full flex items-center justify-center text-sm font-semibold"
-          style={{ background: 'var(--forest)', color: 'var(--ivory)' }}
-        >
-          J
-        </div>
-      </div>
-
-      {/* Net Worth Card */}
-      <div
-        className="rounded-2xl p-4 mb-4"
-        style={{ background: 'var(--forest)', color: 'var(--ivory)' }}
-      >
-        <p className="font-mono-label mb-1" style={{ color: 'rgba(245,243,235,0.5)', fontSize: '0.6rem' }}>Net Worth</p>
-        <p style={{ fontSize: '1.75rem', fontWeight: 700, letterSpacing: '-0.02em' }}>$48,240</p>
-        <p style={{ color: 'rgba(245,243,235,0.6)', fontSize: '0.75rem', marginTop: '0.25rem' }}>
-          <span style={{ color: '#7EC8A0' }}>↑ $1,240</span> this month
-        </p>
-      </div>
-
-      {/* Goals */}
-      <div className="space-y-3 mb-4">
-        {[
-          { label: 'Emergency Fund', current: 4200, goal: 6000, pct: 70, color: '#485238' },
-          { label: 'Student Loan Payoff', current: 8400, goal: 12000, pct: 70, color: '#18251B' },
-          { label: 'Retirement (401k)', current: 18600, goal: 25000, pct: 74, color: '#485238' },
-        ].map(g => (
-          <div key={g.label}>
-            <div className="flex justify-between items-center mb-1">
-              <span style={{ fontSize: '0.78rem', color: 'var(--charcoal)', fontWeight: 500 }}>{g.label}</span>
-              <span className="font-mono-label" style={{ color: 'var(--olive)', fontSize: '0.6rem' }}>{g.pct}%</span>
-            </div>
-            <div className="rounded-full h-1.5" style={{ background: 'rgba(24,37,27,0.1)' }}>
-              <div
-                className="h-1.5 rounded-full"
-                style={{ width: `${g.pct}%`, background: g.color, transition: 'width 1s ease' }}
-              />
-            </div>
-          </div>
-        ))}
-      </div>
-
-      {/* AI Insight */}
-      <div
-        className="rounded-xl p-3 flex items-start gap-3"
-        style={{ background: 'rgba(72,82,56,0.1)', border: '1px solid rgba(72,82,56,0.2)' }}
-      >
-        <div
-          className="w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"
-          style={{ background: 'var(--olive)' }}
-        >
-          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5">
-            <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 5v6m0 4h.01" />
-          </svg>
-        </div>
-        <p style={{ fontSize: '0.72rem', color: 'var(--forest)', lineHeight: 1.5 }}>
-          <strong>AI Insight:</strong> You&apos;re on track to fully fund your emergency fund by March. Consider increasing your 401k contribution by 2%.
-        </p>
-      </div>
-    </div>
-  );
-}
-
-// ─── App UI: AI Chat Mockup ────────────────────────────────────────────────────
-function ChatMockup() {
-  const messages = [
-    { role: 'user', text: 'How much should I have in my emergency fund?' },
-    { role: 'ai', text: 'Based on your monthly expenses of $3,200, a solid emergency fund is 3–6 months of expenses — so $9,600 to $19,200. You currently have $4,200 saved. You\'re 44% of the way to your minimum goal.' },
-    { role: 'user', text: 'What\'s the fastest way to get there?' },
-    { role: 'ai', text: 'Redirecting your $180/month dining budget by 30% would add $54/month. At that rate, you\'d hit $9,600 in about 10 months. Want me to set up an automatic transfer?' },
-  ];
-
-  return (
-    <div className="app-card p-5 w-full max-w-sm mx-auto" style={{ fontFamily: 'Inter, sans-serif' }}>
-      {/* Chat header */}
-      <div className="flex items-center gap-3 mb-4 pb-4" style={{ borderBottom: '1px solid rgba(24,37,27,0.08)' }}>
-        <div
-          className="w-8 h-8 rounded-full flex items-center justify-center"
-          style={{ background: 'var(--forest)' }}
-        >
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
-            <path d="M12 2C8 2 4 6 4 10c0 5 8 12 8 12s8-7 8-12c0-4-4-8-8-8z" fill="#F5F3EB" opacity="0.9" />
-          </svg>
-        </div>
-        <div>
-          <p style={{ fontWeight: 600, fontSize: '0.85rem', color: 'var(--forest)' }}>Trulyty AI</p>
-          <div className="flex items-center gap-1">
-            <div className="w-1.5 h-1.5 rounded-full bg-green-500" />
-            <p className="font-mono-label" style={{ color: 'var(--olive)', fontSize: '0.55rem' }}>Online</p>
-          </div>
-        </div>
-      </div>
-
-      {/* Messages */}
-      <div className="space-y-3 mb-4">
-        {messages.map((msg, i) => (
-          <div key={i} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-            <div
-              className="rounded-2xl px-3 py-2 max-w-[85%]"
-              style={{
-                background: msg.role === 'user' ? 'var(--forest)' : 'rgba(72,82,56,0.1)',
-                color: msg.role === 'user' ? 'var(--ivory)' : 'var(--charcoal)',
-                fontSize: '0.72rem',
-                lineHeight: 1.5,
-                borderRadius: msg.role === 'user' ? '16px 16px 4px 16px' : '16px 16px 16px 4px',
-              }}
-            >
-              {msg.text}
-            </div>
-          </div>
-        ))}
-      </div>
-
-      {/* Input */}
-      <div
-        className="flex items-center gap-2 rounded-full px-4 py-2"
-        style={{ background: 'rgba(24,37,27,0.06)', border: '1px solid rgba(24,37,27,0.1)' }}
-      >
-        <p style={{ fontSize: '0.72rem', color: 'rgba(24,37,27,0.35)', flex: 1 }}>Ask anything about your finances…</p>
-        <div
-          className="w-6 h-6 rounded-full flex items-center justify-center"
-          style={{ background: 'var(--forest)' }}
-        >
-          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5">
-            <path d="M5 12h14M12 5l7 7-7 7" />
-          </svg>
-        </div>
-      </div>
-    </div>
-  );
-}
+import BudgetPlannerMockup from './components/BudgetPlannerMockup';
+import BillCalendarMockup from './components/BillCalendarMockup';
+import ProgramOverview from './components/ProgramOverview';
+import { siteConfig } from '../lib/siteConfig';
 
 // ─── Main Page ─────────────────────────────────────────────────────────────────
 export default function HomePage() {
@@ -224,7 +86,7 @@ export default function HomePage() {
             >
               <div style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#6B8FBF' }} />
               <span style={{ color: 'rgba(255,255,255,0.7)', fontSize: '0.8rem', fontWeight: 500 }}>
-                AI-Powered Financial Wellness
+                Workplace Financial Literacy
               </span>
             </div>
 
@@ -240,11 +102,11 @@ export default function HomePage() {
                 marginBottom: '1.5rem',
               }}
             >
-              Financial security
+              Money clarity,
               <br />
               <span style={{ color: '#6B8FBF' }}>for every employee,</span>
               <br />
-              at every stage.
+              truly.
             </h1>
 
             {/* Subheading */}
@@ -257,13 +119,13 @@ export default function HomePage() {
                 marginBottom: '2.5rem',
               }}
             >
-              Trulyty is an AI-powered financial wellness platform that helps your workforce budget, plan, and build lasting financial confidence.
+              {siteConfig.subhead}
             </p>
 
             {/* CTAs */}
             <div className="flex flex-wrap items-center gap-4">
               <Link
-                href="/talk-to-sales"
+                href="/signup"
                 className="inline-flex items-center gap-2"
                 style={{
                   background: '#3D5A8A',
@@ -277,7 +139,7 @@ export default function HomePage() {
                 onMouseEnter={e => { e.currentTarget.style.background = '#4A6FA0'; e.currentTarget.style.transform = 'translateY(-1px)'; }}
                 onMouseLeave={e => { e.currentTarget.style.background = '#3D5A8A'; e.currentTarget.style.transform = 'translateY(0)'; }}
               >
-                Get Started Free
+                Get Started
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <path d="M5 12h14M12 5l7 7-7 7" />
                 </svg>
@@ -304,8 +166,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── PILLARS BAR ── */}
-      <section style={{ background: 'var(--forest)', borderTop: '1px solid rgba(245,243,235,0.08)' }}>
+
+      {/* ── HERO POINTS ── */}
+      <section style={{ background: 'var(--forest)', borderTop: '1px solid rgba(240,244,255,0.08)' }}>
         <div className="max-w-5xl mx-auto px-6 py-14">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
@@ -315,33 +178,34 @@ export default function HomePage() {
                     <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                   </svg>
                 ),
-                title: 'Privacy by design',
-                desc: 'Employees control their data. Employers see only aggregate trends — never individual finances.',
+                title: 'Private by design',
+                desc: 'Employees enter their own budgets and bills. Employers see participation only — never individual finances.',
               },
               {
                 icon: (
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                    <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 5v6m0 4h.01" />
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
                   </svg>
                 ),
-                title: 'AI that actually helps',
-                desc: 'Personalized guidance based on each employee\'s real financial situation — not generic advice.',
+                title: 'Lessons in minutes',
+                desc: 'Short, plain-language lessons on budgeting, saving habits and planning ahead.',
               },
               {
                 icon: (
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                    <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
-                    <polyline points="16 7 22 7 22 13" />
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0" />
                   </svg>
                 ),
-                title: 'Built for every employee',
-                desc: 'From entry-level to executive — Trulyty meets employees where they are, at every income and life stage.',
+                title: 'Reminders they choose',
+                desc: 'Employees add the bills and check-ins they want reminders for, and turn them off anytime.',
               },
             ].map((pillar, i) => (
               <div key={i} className="flex items-start gap-4">
                 <div
                   className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0"
-                  style={{ background: 'rgba(245,243,235,0.1)', color: 'rgba(245,243,235,0.7)' }}
+                  style={{ background: 'rgba(240,244,255,0.1)', color: 'rgba(240,244,255,0.7)' }}
                 >
                   {pillar.icon}
                 </div>
@@ -349,7 +213,7 @@ export default function HomePage() {
                   <p style={{ color: 'var(--ivory)', fontWeight: 600, fontSize: '0.9rem', marginBottom: '0.35rem' }}>
                     {pillar.title}
                   </p>
-                  <p style={{ color: 'rgba(245,243,235,0.5)', fontSize: '0.82rem', lineHeight: 1.6 }}>
+                  <p style={{ color: 'rgba(240,244,255,0.6)', fontSize: '0.82rem', lineHeight: 1.6 }}>
                     {pillar.desc}
                   </p>
                 </div>
@@ -366,47 +230,31 @@ export default function HomePage() {
             Why Trulyty
           </p>
           <h2 className="headline-lg mb-8" style={{ color: 'var(--forest)' }}>
-            <em className="italic-accent">Why</em> employers choose
-            <br />
-            Trulyty
+            Built to help employers give their teams <em className="italic-accent">practical money skills</em> — without the jargon.
           </h2>
-          <p style={{ color: 'rgba(24,37,27,0.6)', fontSize: '1.05rem', lineHeight: 1.8, maxWidth: '520px', margin: '0 auto' }}>
-            Built to help employers support their teams&apos; financial health with clear, practical guidance.
-          </p>
         </div>
       </section>
 
-      {/* ── FEATURES (Origin-inspired) ── */}
+      {/* ── FEATURES ── */}
       <section className="pb-28 px-6" style={{ background: 'var(--ivory)' }}>
         <div className="max-w-6xl mx-auto">
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid md:grid-cols-3 gap-4">
             {[
               {
-                label: 'One Platform for Every Employee',
-                body: 'Support every financial journey—budgeting, investing, planning, and more—with a single, unified platform. Trulyty meets employees where they are, no matter their income, location, or life stage.',
+                label: 'Bite-size lessons',
+                body: 'Budgeting basics, building a savings habit, understanding a paycheck, planning for big purchases. Five to ten minutes each.',
               },
               {
-                label: 'Built for Every Workforce',
-                body: 'Offer financial support that scales with your team. Trulyty delivers clear, practical guidance for employees at every income and life stage.',
+                label: 'A budget planner they own',
+                body: 'Employees create their own categories and plans. Nothing is linked and no accounts are connected.',
               },
               {
-                label: 'Flexible Pricing',
-                body: 'Get financial wellness that works for your budget. Our pricing scales with the size of your team.',
-              },
-              {
-                label: 'Dedicated Success Team',
-                body: 'From onboarding to rollout to engagement campaigns, our customer success team is with you every step of the way—ensuring your program drives real adoption and impact.',
+                label: 'Bill-due reminders',
+                body: 'Employees add their bills and choose whether to get email or text reminders before each due date.',
               },
             ].map((f, i) => (
-              <div
-                key={i}
-                className="card-feature p-8"
-                style={{ minHeight: '280px' }}
-              >
-                <p
-                  className="font-mono-label mb-6"
-                  style={{ color: 'var(--olive)', fontSize: '0.6rem', lineHeight: 1.5 }}
-                >
+              <div key={i} className="card-feature p-8" style={{ minHeight: '240px' }}>
+                <p className="font-mono-label mb-6" style={{ color: 'var(--olive)', fontSize: '0.6rem', lineHeight: 1.5 }}>
                   {f.label}
                 </p>
                 <p style={{ color: 'var(--charcoal)', fontSize: '0.95rem', lineHeight: 1.75 }}>
@@ -418,6 +266,7 @@ export default function HomePage() {
         </div>
       </section>
 
+
       {/* ── HOW IT WORKS ── */}
       <section className="py-28 px-6" style={{ background: 'var(--white)' }}>
         <div className="max-w-5xl mx-auto">
@@ -426,9 +275,9 @@ export default function HomePage() {
               How It Works
             </p>
             <h2 className="headline-lg" style={{ color: 'var(--forest)' }}>
-              Your employees&apos; financial lives,
+              Simple for employers,
               <br />
-              <em className="italic-accent">finally supported.</em>
+              <em className="italic-accent">easy for employees.</em>
             </h2>
           </div>
 
@@ -436,30 +285,41 @@ export default function HomePage() {
             {[
               {
                 num: '01',
-                title: 'Connect',
-                desc: 'Employees securely link their financial accounts — bank, investments, loans — in minutes. They control exactly what they share.',
+                title: 'Employer enrolls',
+                desc: 'Your company signs up and shares a Company ID with employees.',
                 icon: (
                   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
-                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                    <path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1M14 9h1M9 13h1M14 13h1M9 17h6" />
                   </svg>
                 ),
               },
               {
                 num: '02',
-                title: 'Understand',
-                desc: 'Trulyty AI analyzes spending patterns, debt, savings gaps, and opportunities — giving each employee a clear picture of where they stand.',
+                title: 'Employees join',
+                desc: 'Employees create an account with the Company ID and pick the lessons that interest them.',
                 icon: (
                   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                    <circle cx="11" cy="11" r="8" />
-                    <path d="m21 21-4.35-4.35" />
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
                   </svg>
                 ),
               },
               {
                 num: '03',
-                title: 'Plan',
-                desc: 'The AI builds personalized financial plans — emergency funds, debt payoff, retirement, home buying — tailored to each employee\'s goals.',
+                title: 'Plan and remind',
+                desc: 'They build a simple monthly plan and add the bills they want reminders for.',
+                icon: (
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                    <rect x="3" y="4" width="18" height="18" rx="2" />
+                    <path d="M16 2v4M8 2v4M3 10h18" />
+                  </svg>
+                ),
+              },
+              {
+                num: '04',
+                title: 'Build habits',
+                desc: 'Weekly check-ins and new lessons keep good money habits going.',
                 icon: (
                   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
                     <path d="M9 11l3 3L22 4" />
@@ -467,43 +327,26 @@ export default function HomePage() {
                   </svg>
                 ),
               },
-              {
-                num: '04',
-                title: 'Grow',
-                desc: 'Employees track progress, ask questions anytime, and build lasting financial habits — while employers see aggregate wellness metrics.',
-                icon: (
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                    <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
-                    <polyline points="16 7 22 7 22 13" />
-                  </svg>
-                ),
-              },
             ].map((step, i) => (
               <div key={step.num} className="relative">
                 <div
                   className="w-10 h-10 rounded-2xl flex items-center justify-center mb-5"
-                  style={{ background: 'rgba(24,37,27,0.08)', color: 'var(--forest)' }}
+                  style={{ background: 'rgba(26,35,64,0.08)', color: 'var(--forest)' }}
                 >
                   {step.icon}
                 </div>
-                <p
-                  className="font-mono-label mb-3"
-                  style={{ color: 'rgba(24,37,27,0.25)', fontSize: '0.65rem' }}
-                >
+                <p className="font-mono-label mb-3" style={{ color: 'rgba(26,35,64,0.45)', fontSize: '0.65rem' }}>
                   {step.num}
                 </p>
-                <h3
-                  className="font-serif mb-3"
-                  style={{ fontSize: '1.2rem', fontWeight: 600, color: 'var(--forest)' }}
-                >
+                <h3 className="font-serif mb-3" style={{ fontSize: '1.2rem', fontWeight: 600, color: 'var(--forest)' }}>
                   {step.title}
                 </h3>
-                <p style={{ color: 'rgba(24,37,27,0.6)', fontSize: '0.88rem', lineHeight: 1.7 }}>
+                <p style={{ color: 'rgba(26,35,64,0.7)', fontSize: '0.88rem', lineHeight: 1.7 }}>
                   {step.desc}
                 </p>
                 {i < 3 && (
                   <div className="hidden md:block absolute top-5 -right-3 z-10">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(24,37,27,0.2)" strokeWidth="1.5">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(26,35,64,0.25)" strokeWidth="1.5">
                       <path d="M5 12h14M12 5l7 7-7 7" />
                     </svg>
                   </div>
@@ -514,6 +357,7 @@ export default function HomePage() {
         </div>
       </section>
 
+
       {/* ── APP UI DEMO ── */}
       <section className="py-28 px-6" style={{ background: 'var(--ivory)' }}>
         <div className="max-w-6xl mx-auto">
@@ -522,101 +366,91 @@ export default function HomePage() {
               The Experience
             </p>
             <h2 className="headline-lg" style={{ color: 'var(--forest)' }}>
-              A financial advisor
+              A plan and a calendar,
               <br />
-              <em className="italic-accent">in every pocket.</em>
+              <em className="italic-accent">built by the employee.</em>
             </h2>
             <p
               style={{
-                color: 'rgba(24,37,27,0.55)',
+                color: 'rgba(26,35,64,0.7)',
                 fontSize: '1rem',
                 lineHeight: 1.8,
-                maxWidth: '440px',
+                maxWidth: '460px',
                 margin: '1.5rem auto 0',
               }}
             >
-              Employees get a personalized dashboard and an AI they can ask anything — anytime.
+              Employees type in their own categories and bills. Nothing is linked and no accounts are connected.
             </p>
           </div>
 
-          {/* Two-column UI demo */}
-          <div className="grid md:grid-cols-2 gap-8 items-center">
-            {/* Left: Dashboard */}
+          <div className="grid md:grid-cols-2 gap-8 items-start">
             <div>
               <p className="font-mono-label mb-4" style={{ color: 'var(--olive)', fontSize: '0.6rem' }}>
-                Financial Dashboard
+                Budget Planner
               </p>
-              <p
-                className="headline-md mb-6"
-                style={{ color: 'var(--forest)', fontSize: '1.5rem' }}
-              >
-                A clear view of every financial goal
+              <p className="headline-md mb-6" style={{ color: 'var(--forest)', fontSize: '1.5rem' }}>
+                A simple plan, in their own words
               </p>
-              <p style={{ color: 'rgba(24,37,27,0.55)', fontSize: '0.9rem', lineHeight: 1.75, marginBottom: '2rem' }}>
-                Employees see their net worth, savings progress, debt payoff timeline, and AI-generated insights — all in one calm, organized view.
+              <p style={{ color: 'rgba(26,35,64,0.7)', fontSize: '0.9rem', lineHeight: 1.75, marginBottom: '2rem' }}>
+                Employees choose their categories, set what they plan to spend, and do a quick check-in each week.
               </p>
               <div className="animate-float">
-                <DashboardMockup />
+                <BudgetPlannerMockup />
               </div>
             </div>
 
-            {/* Right: AI Chat */}
             <div>
               <p className="font-mono-label mb-4" style={{ color: 'var(--olive)', fontSize: '0.6rem' }}>
-                AI Financial Advisor
+                Bill Calendar
               </p>
-              <p
-                className="headline-md mb-6"
-                style={{ color: 'var(--forest)', fontSize: '1.5rem' }}
-              >
-                Ask anything. Get real answers.
+              <p className="headline-md mb-6" style={{ color: 'var(--forest)', fontSize: '1.5rem' }}>
+                Stay ahead of due dates
               </p>
-              <p style={{ color: 'rgba(24,37,27,0.55)', fontSize: '0.9rem', lineHeight: 1.75, marginBottom: '2rem' }}>
-                Trulyty AI understands each employee&apos;s unique financial situation and gives personalized, actionable guidance — not generic advice.
+              <p style={{ color: 'rgba(26,35,64,0.7)', fontSize: '0.9rem', lineHeight: 1.75, marginBottom: '2rem' }}>
+                Employees add the bills they want to keep track of and choose how they would like to be reminded.
               </p>
               <div className="animate-float-delay">
-                <ChatMockup />
+                <BillCalendarMockup />
               </div>
             </div>
           </div>
         </div>
       </section>
 
+
       {/* ── EMPLOYER SECTION ── */}
       <section className="py-28 px-6" style={{ background: 'var(--forest)' }}>
         <div className="max-w-5xl mx-auto">
           <div className="grid md:grid-cols-2 gap-16 items-center">
             <div>
-              <p className="font-mono-label mb-6" style={{ color: 'rgba(245,243,235,0.4)', fontSize: '0.65rem' }}>
-                For Employers
+              <p className="font-mono-label mb-6" style={{ color: 'rgba(240,244,255,0.5)', fontSize: '0.65rem' }}>
+                For HR Teams
               </p>
               <h2 className="headline-lg text-white mb-6">
-                Better financial wellness.
+                A benefit employees
                 <br />
-                <em className="italic-accent">Without more overhead.</em>
+                <em className="italic-accent">can actually use.</em>
               </h2>
-              <p style={{ color: 'rgba(245,243,235,0.65)', fontSize: '1rem', lineHeight: 1.8, marginBottom: '2.5rem' }}>
-                Launch a financial wellness benefit your employees will actually use. Trulyty handles everything — from onboarding to engagement — while you see aggregate impact metrics.
+              <p style={{ color: 'rgba(240,244,255,0.7)', fontSize: '1rem', lineHeight: 1.8, marginBottom: '2.5rem' }}>
+                Trulyty gives your team practical money skills while you see participation only — never individual finances.
               </p>
-              <div className="space-y-5">
+              <div className="space-y-4">
                 {[
-                  { title: 'Simple rollout', desc: 'Deploy to your entire workforce in days, not months.' },
-                  { title: 'Privacy by design', desc: 'Employers see aggregate data only. Individual finances stay private.' },
-                  { title: 'Measurable ROI', desc: 'Track engagement, satisfaction, and financial health improvements.' },
+                  'Simple rollout with a Company ID',
+                  'Employers see aggregate participation only',
+                  'Live Money Basics workshops for your team',
+                  'Dedicated onboarding support',
                 ].map(item => (
-                  <div key={item.title} className="flex items-start gap-4">
+                  <div key={item} className="flex items-center gap-3">
                     <div
-                      className="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"
-                      style={{ background: 'rgba(245,243,235,0.15)', border: '1px solid rgba(245,243,235,0.2)' }}
+                      className="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0"
+                      style={{ background: 'rgba(240,244,255,0.15)', border: '1px solid rgba(240,244,255,0.2)' }}
                     >
                       <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="3">
                         <path d="M5 13l4 4L19 7" />
                       </svg>
                     </div>
-                    <div>
-                      <p style={{ color: 'var(--ivory)', fontWeight: 600, fontSize: '0.9rem', marginBottom: '0.2rem' }}>{item.title}</p>
-                      <p style={{ color: 'rgba(245,243,235,0.55)', fontSize: '0.85rem' }}>{item.desc}</p>
-                    </div>
+                    <p style={{ color: 'var(--ivory)', fontSize: '0.92rem' }}>{item}</p>
                   </div>
                 ))}
               </div>
@@ -630,66 +464,7 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Employer dashboard mockup */}
-            <div>
-              <div
-                className="rounded-2xl p-6"
-                style={{
-                  background: 'rgba(245,243,235,0.06)',
-                  border: '1px solid rgba(245,243,235,0.1)',
-                }}
-              >
-                <div className="flex items-center justify-between mb-6">
-                  <div>
-                    <p className="font-mono-label" style={{ color: 'rgba(245,243,235,0.4)', fontSize: '0.6rem' }}>
-                      Employer Dashboard
-                    </p>
-                    <p style={{ color: 'var(--ivory)', fontWeight: 600, marginTop: '0.25rem' }}>Q3 Wellness Overview</p>
-                  </div>
-                  <div
-                    className="px-3 py-1 rounded-full font-mono-label"
-                    style={{ background: 'rgba(126,200,160,0.2)', color: '#7EC8A0', fontSize: '0.6rem' }}
-                  >
-                    Live
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-2 gap-3 mb-6">
-                  {[
-                    { label: 'Active Employees', value: '847', change: '+12%' },
-                    { label: 'Avg. Financial Score', value: '72', change: '+8 pts' },
-                    { label: 'Goals Set', value: '2,341', change: 'this quarter' },
-                    { label: 'Program Engagement', value: '91%', change: '+5%' },
-                  ].map(stat => (
-                    <div
-                      key={stat.label}
-                      className="rounded-xl p-4"
-                      style={{ background: 'rgba(245,243,235,0.05)' }}
-                    >
-                      <p className="font-mono-label mb-2" style={{ color: 'rgba(245,243,235,0.35)', fontSize: '0.55rem' }}>
-                        {stat.label}
-                      </p>
-                      <p style={{ color: 'var(--ivory)', fontSize: '1.5rem', fontWeight: 700, letterSpacing: '-0.02em' }}>
-                        {stat.value}
-                      </p>
-                      <p style={{ color: '#7EC8A0', fontSize: '0.72rem', marginTop: '0.2rem' }}>{stat.change}</p>
-                    </div>
-                  ))}
-                </div>
-
-                <div
-                  className="rounded-xl p-4 flex items-start gap-3"
-                  style={{ background: 'rgba(126,200,160,0.1)', border: '1px solid rgba(126,200,160,0.2)' }}
-                >
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7EC8A0" strokeWidth="2" className="flex-shrink-0 mt-0.5">
-                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                  </svg>
-                  <p style={{ color: 'rgba(245,243,235,0.7)', fontSize: '0.75rem', lineHeight: 1.5 }}>
-                    <strong style={{ color: 'var(--ivory)' }}>Privacy protected:</strong> Employers see aggregate wellness trends — never individual financial data.
-                  </p>
-                </div>
-              </div>
-            </div>
+            <ProgramOverview />
           </div>
         </div>
       </section>
@@ -700,31 +475,20 @@ export default function HomePage() {
           <p className="font-mono-label mb-8" style={{ color: 'var(--olive)', fontSize: '0.65rem' }}>
             Get Started
           </p>
-          <h2 className="headline-lg mb-8" style={{ color: 'var(--forest)' }}>
-            Give your employees
+          <h2 className="headline-lg mb-10" style={{ color: 'var(--forest)' }}>
+            Ready to bring
             <br />
-            <em className="italic-accent">financial peace of mind.</em>
+            <em className="italic-accent">money clarity to your team?</em>
           </h2>
-          <p
-            style={{
-              color: 'rgba(24,37,27,0.55)',
-              fontSize: '1rem',
-              lineHeight: 1.8,
-              maxWidth: '420px',
-              margin: '0 auto 2.5rem',
-            }}
-          >
-            Join companies building financially secure, confident, and resilient workforces with Trulyty.
-          </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <Link href="/talk-to-sales" className="btn-forest">
-              Get Started
+              Talk to Sales
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M5 12h14M12 5l7 7-7 7" />
               </svg>
             </Link>
-            <Link href="/for-employers" className="btn-outline" style={{ color: 'var(--forest)', borderColor: 'rgba(24,37,27,0.3)' }}>
-              For Employers
+            <Link href="/signup" className="btn-forest" style={{ background: 'var(--olive)' }}>
+              Get Started
             </Link>
           </div>
         </div>
@@ -734,3 +498,4 @@ export default function HomePage() {
     </div>
   );
 }
+

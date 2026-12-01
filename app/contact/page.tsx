@@ -1,20 +1,34 @@
 'use client';
 
 import { useState } from 'react';
+import type { CSSProperties } from 'react';
 import Link from 'next/link';
 import Nav from '../components/Nav';
 import Footer from '../components/Footer';
+import { siteConfig, noSharingSentence } from '../../lib/siteConfig';
+
+const inputStyle: CSSProperties = {
+  background: 'rgba(26,35,64,0.04)',
+  border: '1px solid rgba(26,35,64,0.12)',
+  color: 'var(--charcoal)',
+  outline: 'none',
+  fontFamily: 'Inter, sans-serif',
+};
+
+const labelStyle: CSSProperties = { color: 'var(--olive)', fontSize: '0.6rem' };
+
+const infoLabelStyle: CSSProperties = { color: 'rgba(26,35,64,0.55)', fontSize: '0.6rem' };
 
 export default function ContactPage() {
-  const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
+  const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitting(true);
     setTimeout(() => { setSubmitting(false); setSubmitted(true); }, 1200);
@@ -25,12 +39,9 @@ export default function ContactPage() {
       <Nav />
 
       {/* ── HERO ── */}
-      <section
-        className="pt-40 pb-20 px-6"
-        style={{ background: 'var(--forest)' }}
-      >
+      <section className="pt-40 pb-20 px-6" style={{ background: 'var(--forest)' }}>
         <div className="max-w-4xl mx-auto">
-          <p className="font-mono-label mb-6" style={{ color: 'rgba(245,243,235,0.45)', fontSize: '0.65rem' }}>
+          <p className="font-mono-label mb-6" style={{ color: 'rgba(240,244,255,0.5)', fontSize: '0.65rem' }}>
             Contact
           </p>
           <h1 className="headline-xl text-white mb-6" style={{ maxWidth: '560px' }}>
@@ -38,8 +49,8 @@ export default function ContactPage() {
             <br />
             <em className="italic-accent">to help.</em>
           </h1>
-          <p style={{ color: 'rgba(245,243,235,0.6)', fontSize: '1rem', lineHeight: 1.8, maxWidth: '400px' }}>
-            Reach out with any questions, concerns, or feedback. We respond within one to two business days.
+          <p style={{ color: 'rgba(240,244,255,0.7)', fontSize: '1rem', lineHeight: 1.8, maxWidth: '420px' }}>
+            Reach out with any questions or feedback. We respond within one to two business days.
           </p>
         </div>
       </section>
@@ -58,11 +69,11 @@ export default function ContactPage() {
               {submitted ? (
                 <div
                   className="rounded-2xl p-10 text-center"
-                  style={{ background: 'rgba(72,82,56,0.08)', border: '1px solid rgba(72,82,56,0.15)' }}
+                  style={{ background: 'rgba(61,90,138,0.08)', border: '1px solid rgba(61,90,138,0.15)' }}
                 >
                   <div
                     className="w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-5"
-                    style={{ background: 'rgba(72,82,56,0.12)' }}
+                    style={{ background: 'rgba(61,90,138,0.12)' }}
                   >
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--olive)" strokeWidth="2">
                       <path d="M5 13l4 4L19 7" />
@@ -71,109 +82,27 @@ export default function ContactPage() {
                   <h3 className="font-serif mb-3" style={{ fontSize: '1.4rem', color: 'var(--forest)' }}>
                     Message sent.
                   </h3>
-                  <p style={{ color: 'rgba(24,37,27,0.55)', fontSize: '0.9rem', lineHeight: 1.7 }}>
-                    Thank you for reaching out. We&apos;ll get back to you within 1–2 business days.
+                  <p style={{ color: 'rgba(26,35,64,0.7)', fontSize: '0.9rem', lineHeight: 1.7 }}>
+                    Thank you for reaching out. We&apos;ll get back to you within one to two business days.
                   </p>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4">
-                  {/* Name */}
                   <div>
-                    <label className="font-mono-label block mb-2" style={{ color: 'var(--olive)', fontSize: '0.6rem' }}>
-                      Full Name *
-                    </label>
-                    <input
-                      type="text"
-                      name="name"
-                      required
-                      value={formData.name}
-                      onChange={handleChange}
-                      placeholder="Jane Smith"
-                      className="w-full px-4 py-3 rounded-xl text-sm"
-                      style={{
-                        background: 'rgba(24,37,27,0.04)',
-                        border: '1px solid rgba(24,37,27,0.12)',
-                        color: 'var(--charcoal)',
-                        outline: 'none',
-                        fontFamily: 'Inter, sans-serif',
-                      }}
-                    />
+                    <label htmlFor="name" className="font-mono-label block mb-2" style={labelStyle}>Full Name *</label>
+                    <input id="name" type="text" name="name" required value={formData.name} onChange={handleChange}
+                      placeholder="Jane Smith" className="w-full px-4 py-3 rounded-xl text-sm" style={inputStyle} />
                   </div>
-
-                  {/* Email */}
                   <div>
-                    <label className="font-mono-label block mb-2" style={{ color: 'var(--olive)', fontSize: '0.6rem' }}>
-                      Email Address *
-                    </label>
-                    <input
-                      type="email"
-                      name="email"
-                      required
-                      value={formData.email}
-                      onChange={handleChange}
-                      placeholder="jane@example.com"
-                      className="w-full px-4 py-3 rounded-xl text-sm"
-                      style={{
-                        background: 'rgba(24,37,27,0.04)',
-                        border: '1px solid rgba(24,37,27,0.12)',
-                        color: 'var(--charcoal)',
-                        outline: 'none',
-                        fontFamily: 'Inter, sans-serif',
-                      }}
-                    />
+                    <label htmlFor="email" className="font-mono-label block mb-2" style={labelStyle}>Email Address *</label>
+                    <input id="email" type="email" name="email" required value={formData.email} onChange={handleChange}
+                      placeholder="jane@example.com" className="w-full px-4 py-3 rounded-xl text-sm" style={inputStyle} />
                   </div>
-
-                  {/* Subject */}
                   <div>
-                    <label className="font-mono-label block mb-2" style={{ color: 'var(--olive)', fontSize: '0.6rem' }}>
-                      Subject *
-                    </label>
-                    <select
-                      name="subject"
-                      required
-                      value={formData.subject}
-                      onChange={handleChange}
-                      className="w-full px-4 py-3 rounded-xl text-sm"
-                      style={{
-                        background: 'rgba(24,37,27,0.04)',
-                        border: '1px solid rgba(24,37,27,0.12)',
-                        color: formData.subject ? 'var(--charcoal)' : 'rgba(24,37,27,0.35)',
-                        outline: 'none',
-                        fontFamily: 'Inter, sans-serif',
-                      }}
-                    >
-                      <option value="" disabled>Select a topic…</option>
-                      <option value="general">General Inquiry</option>
-                      <option value="sms-optout">SMS Opt-Out Request</option>
-                      <option value="sms-help">SMS Help</option>
-                      <option value="privacy">Privacy / Data Request</option>
-                      <option value="other">Other</option>
-                    </select>
+                    <label htmlFor="message" className="font-mono-label block mb-2" style={labelStyle}>Message *</label>
+                    <textarea id="message" name="message" required rows={5} value={formData.message} onChange={handleChange}
+                      placeholder="How can we help you?" className="w-full px-4 py-3 rounded-xl text-sm resize-none" style={inputStyle} />
                   </div>
-
-                  {/* Message */}
-                  <div>
-                    <label className="font-mono-label block mb-2" style={{ color: 'var(--olive)', fontSize: '0.6rem' }}>
-                      Message *
-                    </label>
-                    <textarea
-                      name="message"
-                      required
-                      rows={5}
-                      value={formData.message}
-                      onChange={handleChange}
-                      placeholder="How can we help you?"
-                      className="w-full px-4 py-3 rounded-xl text-sm resize-none"
-                      style={{
-                        background: 'rgba(24,37,27,0.04)',
-                        border: '1px solid rgba(24,37,27,0.12)',
-                        color: 'var(--charcoal)',
-                        outline: 'none',
-                        fontFamily: 'Inter, sans-serif',
-                      }}
-                    />
-                  </div>
-
                   <button
                     type="submit"
                     disabled={submitting}
@@ -191,101 +120,63 @@ export default function ContactPage() {
               )}
             </div>
 
-            {/* ── RIGHT: Contact Info ── */}
+            {/* ── RIGHT: Contact info ── */}
             <div>
               <p className="font-mono-label mb-6" style={{ color: 'var(--olive)', fontSize: '0.65rem' }}>
                 Contact Information
               </p>
 
               <div className="space-y-8">
-                {/* Email */}
+                {/* Company */}
                 <div>
-                  <p className="font-mono-label mb-2" style={{ color: 'rgba(24,37,27,0.35)', fontSize: '0.6rem' }}>
-                    Email
-                  </p>
-                  <a
-                    href="mailto:support@trulyty.com"
-                    style={{ color: 'var(--forest)', fontWeight: 600, fontSize: '0.95rem' }}
-                  >
-                    support@trulyty.com
-                  </a>
-                  <p style={{ color: 'rgba(24,37,27,0.45)', fontSize: '0.82rem', marginTop: '0.3rem' }}>
-                    Response within 1–2 business days
-                  </p>
-                </div>
-
-                {/* Phone */}
-                <div>
-                  <p className="font-mono-label mb-2" style={{ color: 'rgba(24,37,27,0.35)', fontSize: '0.6rem' }}>
-                    Phone
-                  </p>
-                  <a
-                    href="tel:+19083998307"
-                    style={{ color: 'var(--forest)', fontWeight: 600, fontSize: '0.95rem' }}
-                  >
-                    (307) 555-0192
-                  </a>
+                  <p className="font-mono-label mb-2" style={infoLabelStyle}>Company</p>
+                  <p style={{ color: 'var(--charcoal)', fontSize: '0.95rem', fontWeight: 600 }}>{siteConfig.dba}</p>
                 </div>
 
                 {/* Address */}
                 <div>
-                  <p className="font-mono-label mb-2" style={{ color: 'rgba(24,37,27,0.35)', fontSize: '0.6rem' }}>
-                    Address
-                  </p>
-                  <p style={{ color: 'var(--charcoal)', fontSize: '0.9rem', lineHeight: 1.6 }}>
-                    9 Johnston Dr<br />Bloomsbury, NJ 08804<br />United States
-                  </p>
+                  <p className="font-mono-label mb-2" style={infoLabelStyle}>Address</p>
+                  <p style={{ color: 'var(--charcoal)', fontSize: '0.9rem', lineHeight: 1.6 }}>{siteConfig.address}</p>
                 </div>
 
-                {/* SMS Support */}
+                {/* Phone */}
                 <div>
-                  <p className="font-mono-label mb-2" style={{ color: 'rgba(24,37,27,0.35)', fontSize: '0.6rem' }}>
-                    SMS Support
+                  <p className="font-mono-label mb-2" style={infoLabelStyle}>Phone</p>
+                  <a href={siteConfig.phoneHref} style={{ color: 'var(--forest)', fontWeight: 600, fontSize: '0.95rem', textDecoration: 'underline' }}>
+                    {siteConfig.phoneDisplay}
+                  </a>
+                </div>
+
+                {/* Email */}
+                <div>
+                  <p className="font-mono-label mb-2" style={infoLabelStyle}>Email</p>
+                  <a href={`mailto:${siteConfig.email}`} style={{ color: 'var(--forest)', fontWeight: 600, fontSize: '0.95rem', textDecoration: 'underline' }}>
+                    {siteConfig.email}
+                  </a>
+                </div>
+
+                {/* Text messaging */}
+                <div style={{ borderTop: '1px solid rgba(26,35,64,0.1)', paddingTop: '2rem' }}>
+                  <p className="font-mono-label mb-3" style={infoLabelStyle}>Text messaging</p>
+                  <p style={{ color: 'var(--charcoal)', fontSize: '0.88rem', lineHeight: 1.7 }}>
+                    To stop text messages, reply STOP to any message. For help, reply HELP or email {siteConfig.email}.
                   </p>
-                  <p style={{ color: 'var(--charcoal)', fontSize: '0.9rem', lineHeight: 1.7 }}>
-                    Reply <strong>STOP</strong> to opt out of messages.
-                    <br />
-                    Reply <strong>HELP</strong> for assistance.
-                    <br />
-                    Message and data rates may apply.
+                  <p style={{ color: 'rgba(26,35,64,0.7)', fontSize: '0.82rem', lineHeight: 1.7, marginTop: '0.6rem' }}>
+                    See our{' '}
+                    <Link href="/sms-policy" style={{ color: 'var(--olive)', textDecoration: 'underline' }}>SMS Policy</Link>.
                   </p>
                 </div>
 
-                {/* Divider */}
-                <div style={{ borderTop: '1px solid rgba(24,37,27,0.1)', paddingTop: '2rem' }}>
-                  <p className="font-mono-label mb-4" style={{ color: 'rgba(24,37,27,0.35)', fontSize: '0.6rem' }}>
-                    FAQ
+                {/* Your privacy */}
+                <div
+                  className="rounded-2xl p-5"
+                  style={{ border: '1px solid rgba(26,35,64,0.15)', background: 'rgba(255,255,255,0.6)' }}
+                >
+                  <p className="font-mono-label mb-3" style={infoLabelStyle}>Your privacy</p>
+                  <p style={{ color: 'rgba(26,35,64,0.75)', fontSize: '0.8rem', lineHeight: 1.7 }}>
+                    {noSharingSentence}{' '}
+                    <Link href="/privacy" style={{ color: 'var(--olive)', textDecoration: 'underline' }}>Privacy Policy</Link>
                   </p>
-                  <div className="space-y-5">
-                    {[
-                      {
-                        q: 'How do I opt out of SMS?',
-                        a: 'Reply STOP to any message. You\'ll be removed immediately.',
-                      },
-                      {
-                        q: 'Will my information be shared?',
-                        a: 'No. We do not sell or share your mobile number with third parties for marketing.',
-                      },
-                      {
-                        q: 'How do I request my data?',
-                        a: 'Select "Privacy / Data Request" in the form and we\'ll respond within 5 business days.',
-                      },
-                    ].map((item, i) => (
-                      <div key={i}>
-                        <p style={{ fontWeight: 600, color: 'var(--forest)', fontSize: '0.88rem', marginBottom: '0.3rem' }}>
-                          {item.q}
-                        </p>
-                        <p style={{ color: 'rgba(24,37,27,0.55)', fontSize: '0.82rem', lineHeight: 1.6 }}>
-                          {item.a}{' '}
-                          {i === 1 && (
-                            <Link href="/privacy" style={{ color: 'var(--olive)', textDecoration: 'underline' }}>
-                              See our Privacy Policy.
-                            </Link>
-                          )}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
                 </div>
               </div>
             </div>
@@ -297,3 +188,4 @@ export default function ContactPage() {
     </div>
   );
 }
+
